@@ -104,10 +104,10 @@ In order to run this example, execute the following steps:
 
 Results are saved in _depp_output_ folder. Here are the output printed on screen:
 ```
-  ====================  SOLUTION  =====================
+ ====================  SOLUTION  =====================
 
- -1.841995959862008E-05 = x( 1):    The best value for the  1 unknown
- -1.724717676860138E-06 = x( 2):    The best value for the  2 unknown
+  4.582682042276654E-15 = x( 1):    The best value for the  1 unknown
+ -2.191740982456504E-14 = x( 2):    The best value for the  2 unknown
 
 
   7.900000000000000E+01 = fittest: The best fitness found
@@ -120,7 +120,7 @@ Results are saved in _depp_output_ folder. Here are the output printed on screen
                     200 : maximum number of generations
                       4 : number of generations without improving best fitness
                      40 : maximum number of generations without improving best fitness
- 1.7145119551234867E-06 : population convergence measure
+ 3.9931505907250897E-14 : population convergence measure
  5.0000000000000001E-04 : tolerance for population convergence measure
 ```
-Observe how the DE-RSM strategy (6 generations)  reduced the number of iteration necessary to reach the converge criteria compared with pure DE strategy (43 generations).
+Observe how the DE-RSM strategy reduced the number of iteration necessary to reach the converge criteria and improved the precision of the solution compared with pure DE strategy.
