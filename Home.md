@@ -1,15 +1,36 @@
-# Software purpose
+# What is DEPP?
 
-DEPP is a software for non-linear optimization of an objective function constrained to a boxed domain. It is based on the Differential Evolution heuristic coupled with a Response Surface Methodology. The source code is written in the standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
+DEPP is a software for non-linear optimization of objective functions constrained to a boxed domain. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written in the standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
 
 
 ***
 
 
-# Pre-requisites
+# When is DEPP useful?
 
-DEPP is currently prepared for Linux OS. In order to use DEPP, the source code must be compiled with a compiler that supports Fortran 2008 and MPI. Bash, for running scripts, is useful, but not mandatory. 
-On Debian 9, installing gfortran and libopenmpi-dev packages are enough (apt-get install gfortran libopenmpi-dev).
+Here are some circumstances where application of DEPP is useful:
+* Objective function exhibits several local optimum and one is interested in the global optimum. Although one can not ensure global optimum will be find, in general, heuristc approaches are less susceptible to be retained in local optimum;
+* Objective function is poor precision calculated or is noisy;
+* Calculation of the objective function is susceptible to failures;
+* No gradient information about the objective function is available and numerical calculations of derivatives may lead to unacceptable errors;
+* Calculation of the objective function is computationally expensive, so parallelization can reduce significantly the optimization time;
+* Objective function is calculated through a “black box” code, so that the objective function calculator can not be merged into optimizer.
+
+
+***
+
+
+# When is DEPP not useful?
+
+DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki/Quasi-Newton_method) when the objective function is smooth and has few local optimum.
+
+***
+
+
+# How to install DEPP?
+
+In order to install DEPP, all you have to do is to compile the source code. DEPP is currently prepared for Linux OS. But this is not really an issue, since Linux can be easily installed into another operating system through virtual machines. See, for instance, [how to install Debian on Windows](https://www.youtube.com/watch?v=6M1DivpQSdo), [how to install Ubuntu on Windows](https://www.youtube.com/watch?v=QbmRXJJKsvs), [how to install Linux Mint on Windows](https://www.youtube.com/watch?v=cPDNnpsdteU). We present here how to install DEPP in Linux Mint 19.1. We choose this linux distro because, at time this wiki was written, it was the leading one.
+
 
 ***
 
