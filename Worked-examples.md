@@ -1,88 +1,126 @@
+# How DEPP is organized
 
+Before running examples, let's take an overview of the folder structure of DEPP:
+* **depp_input:** directory that contains the configuration files of DEPP;
+* **depp_output**: directory to output solution when DEPP runs;
+* **depp_src:** directory that contains the source code;
+* **interface:** directory for interfacing DEPP with the external program that calculates the objective function;
+* **.:** the root directory contains two bash scripts, _compile.sh_ and _run.sh_, to compile the source code and run DEPP, respectively.
 
 # Example 1
 
-In this first example we will maximize the sphere function:
+In this first example we will maximize the sphere function
 
-![image](/images/solution.png)
+<img src="https://user-images.githubusercontent.com/18385168/60202174-6907b900-9820-11e9-9023-3f4076d25009.png" width="240" align="middle">.
 
-Both variables (x_1,x_2) are constrained to the interval [-5.12, 5.12]. The expected solution is (x_1,x_2)=(0,0).
+Both variables <img src="https://user-images.githubusercontent.com/18385168/60202172-6907b900-9820-11e9-87ca-56c3a98827b4.png" width="70"> are constrained to the interval [-5.12, 5.12]. The expected solution is <img src="https://user-images.githubusercontent.com/18385168/60202173-6907b900-9820-11e9-919e-1e8d5c79d1f7.png" width="140">.
 
-We will configure DEPP to use pure DE algorithm. DEPP configuration files are within depp_input folder. For now, the files of interest are
+We will configure DEPP to use pure DE algorithm. DEPP configuration files are within _depp_input_ folder. For now, the configuration files of interest are
 * **input_file.txt:** contains the file name of the main input file (parameters_main.txt);
 * **parameters_main.txt:** contains general configuration parameters of DEPP;
-* **parameters_de.txt:** contains parameters of Differential Evolution (DE) algorithm; 
+* **parameters_de.txt:** contains parameters of Differential Evolution (DE) algorithm.
 
-Let's examine parameters_main.txt:
+By analysing the configuration files, you will note that data must follow the input pattern: 
+```value & variable & description```, 
+where '&' is the separation field delimiter. Lines that do not follow this pattern are treated as comments.
 
-> 
-===========================================================================================================================================
-
-                                              DEPP MAIN CONFIGURATION FILE
-                                              
-All data must follow the input pattern: "value & variable & description", where '&' is the separation field delimiter.
-
--------------------------------------------------------------------------------------------------------------------------------------------
-
-                                  function01 &                  sname  &  Simulation name
-                                           0 &              verbosity  &  Defines log verbosity level (0=min, 1=med, 2=max)
-                                           0 &            save_backup  &  Saves backup (0=no, 1=yes: increases CPU time)
-                                           0 &                 reload  &  Upload backup data and continue computation (0=no; 1=yes)
+In general, inputs are self explanatory. So we will focus on specific points. Let's examine some inputs of _parameters_main.txt_:
+```
                   $PWD/interface/Fortran2008 &                   fdir  &  Name of working directory for fitness calculation
                                    fitness.x &                   ffit  &  Name of executable for fitness calculation
                                            2 &                     nu  &  Number of unknowns
-                                          20 &                     np  &  Size of population (recommended 10*nu)
+                           parameters_de.txt &   search_strategy_conf  &  Search strategy configuration file
+```
+Variable _fdir_ contains the folder name where the executable that calculates the objetive function is. The name of the executable that calculates the objetive function is stored in _ffit_ variable. In the current example, objective function depends on two variables, so _nu=2_. In order to define the pure DE search strategy, we set variable _search_strategy_conf_ to the file which contains the pure DE parameters, _i.e._, _parameters_de.txt_.
+
+Now, let's take a look at the code for calculation of the objective function. As set in _parameters_main.txt_, this code is within _interface/Fortran2008_ folder. This folder contains three files:
+1. **depp_interface.f90**: a Fortran module to interface DEPP with the code that calculates the objective function;
+1. **Fortran2008.f90**: the code that calculates the objective function;
+1. **compile.sh**: a bash script to compile _depp_interface_.f90 and _Fortran2008.f90_ and that generates the executable _fitness.x_.
+
+Finally, let's run this example:
+1. Download the DEPP configuration files [here](https://github.com/gbertoldo/DEPP/files/3331402/depp_input_example_1.zip) and copy them to _depp_input_ folder.
+2. Open a terminal and change the directory to DEPP's root. Assuming it was installed at _~/Documents/DEPP_, one has
+
+`cd ~/Documents/DEPP`
+
+3. Compile the code that calculates the objective function:
+
+`cd ./interface/Fortran2008 && ./compile.sh && cd ../../`
+
+4. Run DEPP using _run.sh_ script (note: by editing run.sh you can change the number of threads applied. By default, four threads are used.):
+
+`./run.sh`
+
+Results are saved in _depp_output_ folder. Here are the output printed on screen:
+```
+ ====================  SOLUTION  =====================
+
+ -5.646005435861136E-04 = x( 1):    The best value for the  1 unknown
+ -9.710824270942010E-05 = x( 2):    The best value for the  2 unknown
+
+
+  7.899999967179622E+01 = fittest: The best fitness found
+
+                     43 = g:       Final number of generations
+
+ ================  CONVERGENCE INFO  ================= 
+
+                     43 : last generation
+                    200 : maximum number of generations
+                      2 : number of generations without improving best fitness
+                     40 : maximum number of generations without improving best fitness
+ 4.0623633810362694E-04 : population convergence measure
+ 5.0000000000000001E-04 : tolerance for population convergence measure
+```
+Your data will probably be different, since DE is a stochastic method.
+
+# Example 2
+
+This example solves the same optimization problem as Example 1, except now we will apply a different optimization strategy: Differential Evolution coupled to a Response Surface Methodology. Moreover, the source code that calculates the objective function is written in C++ language, in order to show how other programming languages may be applied.
+
+DEPP configuration file _parameters_main.txt_ will have the following changes:
+```
+                          $PWD/interface/C++ &                   fdir  &  Name of working directory for fitness calculation
                        parameters_de_rsm.txt &   search_strategy_conf  &  Search strategy configuration file
-                              uniform_random &  pop_initializer_model  &  Population initializer model
+```
+Note that the search strategy DE-RSM is defined in a new file named _parameters_de_rsm.txt_. This file contains the parameter of DE-RSM coupling and depends on _parameters_de.txt_ and _parameters_rsm.txt_, which contain the configuration parameters of DE and RSM, respectively.
 
-===========================================================================================================================================
+Folder _interface/C++_ contains two files: _main.cpp_ and _compile.sh_. The first one calculates the objective function. The interface with DEPP is provided by an interface class, which must be instantiated in the main program. The second file, is a bash script to compile _main.cpp_ and to generate the executable _fitness.x_.
 
-                                               STOP CONDITION PARAMETERS
+In order to run this example, execute the following steps:
+1. Download the configuration files here and copy them to _depp_input_;
+2. Open a terminal and change the directory to DEPP's root. Assuming it was installed at _~/Documents/DEPP_, one has
 
--------------------------------------------------------------------------------------------------------------------------------------------
+`cd ~/Documents/DEPP`
 
-Stop condition is a composite of the following models. Choose a composition of models and set the corresponding parameters. 
+3. Compile the code that calculates the objective function:
 
-  max_generations, no_improvement, p_measure & composite_stop_condition &  List of stop condition models
-                                         200 &                      ng  &  Maximum number of generations (Model: max_generations)
-                                          40 &                  GNoAcc  &  Max. num. of gen. before stopping if no improvement was found (Model: no_improvement)
-                                           2 &                     kpm  &  Kind of population convergence measure (See options bellow) (Model: p_measure)
-                                    0.0005d0 &                    ptol  &  Tolerance for the population convergence measure (Model: p_measure)
+`cd ./interface/C++ && ./compile.sh && cd ../../`
 
-Kind of population convergence measure (kpm):
+4. Run DEPP using _run.sh_ script (note: by editing run.sh you can change the number of threads applied. By default, four threads are used.):
 
-1 - Population convergence measure of Feoktistov using dimensional variables
-2 - Population convergence measure of Feoktistov using dimensionless variables
+`./run.sh`
 
-===========================================================================================================================================
+Results are saved in _depp_output_ folder. Here are the output printed on screen:
+```
+  ====================  SOLUTION  =====================
 
-                                                    CONSTRAINTS
-
--------------------------------------------------------------------------------------------------------------------------------------------
-
-Tip: if all components have the same value, just type one value, i.e., it is not necessary to repeat all components. Otherwise, type
-each component separated by comma, space or tab.
-
-                                     -5.12d0 &             lower_bound  &  Components of the lower bound vector.
-                                      5.12d0 &             upper_bound  &  Components of the upper bound vector.
-
-===========================================================================================================================================
-
-# How DEPP is organized
-
-The main folder structure of DEPP is as follows
-* **depp_input:** directory that contains the configuration files of DEPP
-* **depp_output**: directory to output solution when DEPP runs
-* **depp_src:** directory that contains the source code
-* **interface:** directory for interfacing DEPP with the external program that calculates the objective function
-* **compile.sh:** bash script to compile the source code
-* **run.sh:** bash script to run the executable using MPI
+ -1.841995959862008E-05 = x( 1):    The best value for the  1 unknown
+ -1.724717676860138E-06 = x( 2):    The best value for the  2 unknown
 
 
+  7.900000000000000E+01 = fittest: The best fitness found
 
-* parameters_rsm.txt: contains parameters of Response Surface Methodology (RSM);
-* parameters_de_rsm.txt: contains parameters of DE-RSM hybridization.
+                      6 = g:       Final number of generations
 
-All files contain comments about the meaning of the parameters and about the avaliable options.
+ ================  CONVERGENCE INFO  ================= 
 
-After setting all parameters, users must run the _./run.sh_ script in the root of the folder structure. By default, four threads are used. This number may be may be changed by editting _./run.sh_ script.
+                      6 : last generation
+                    200 : maximum number of generations
+                      4 : number of generations without improving best fitness
+                     40 : maximum number of generations without improving best fitness
+ 1.7145119551234867E-06 : population convergence measure
+ 5.0000000000000001E-04 : tolerance for population convergence measure
+```
+Your data will probably be different, since DE is a stochastic method.
