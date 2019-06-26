@@ -24,8 +24,12 @@ Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
 
 6. Enter into DEPP folder and make all scripts executable:
 
-`cd ~/DEPP`
+`cd ./DEPP`
 
 `chmod u+x ./depp_src/compile.sh ./compile.sh ./run.sh ./interface/C++/compile.sh ./interface/Fortran2008/compile.sh ./interface/Functions/compile.sh`
 
-Thats it! Now, let's see some worked examples...
+7. Compile the source code
+
+`./compile.sh`
+
+That's it! Now, let's see some [worked examples](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)...
