@@ -4,7 +4,7 @@
 
 In this first example we will maximize the sphere function:
 
-![](http://chart.apis.google.com/chart?cht=tx&chl=f(x_1,x_2)=79-x_1^2-x_2^2).
+![image](/images/solution.png)
 
 Both variables (x_1,x_2) are constrained to the interval [-5.12, 5.12]. The expected solution is (x_1,x_2)=(0,0).
 
