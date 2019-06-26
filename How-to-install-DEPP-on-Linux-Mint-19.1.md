@@ -1,25 +1,23 @@
-Here we explain how to install DEPP on Linux Mint 19.1. Let's go!
+Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
 
-Before compilation, on the root of the DEPP directory, make the scripts executable, i.e.
+1. Open a terminal and install the Fortran 2008 compiler and MPI:
 
-chmod u+x ./depp_src/compile.sh;
+`sudo apt-get install gfortran`
 
-chmod u+x ./compile.sh;
+`sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc`
 
-chmod u+x ./run.sh;
+2. [Download](https://github.com/gbertoldo/DEPP) DEPP
 
-chmod u+x ./interface/C++/compile.sh;
+3. Move the downloaded file to a folder of your preference. Here, we copied it from ~/Downloads to ~/Documents.
 
-chmod u+x ./interface/Fortran2008/compile.sh;
+`mv ~/Downloads?? ~/Documents`
 
-chmod u+x ./interface/Functions/compile.sh;
+4. Extract DEPP
 
-Then, compile:
+5. Open a terminal and make the scripts executable:
 
-./compile.sh;
+`cd ~/Documents/??`
 
-./interface/C++/compile.sh;
+`chmod u+x ./depp_src/compile.sh ./compile.sh ./run.sh ./interface/C++/compile.sh ./interface/Fortran2008/compile.sh ./interface/Functions/compile.sh`
 
-./interface/Fortran2008/compile.sh;
-
-./interface/Functions/compile.sh;
+Thats it! Now, let's see some worked examples...
