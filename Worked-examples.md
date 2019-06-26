@@ -89,7 +89,7 @@ Note that the search strategy DE-RSM is defined in a new file named _parameters_
 Folder _interface/C++_ contains two files: _main.cpp_ and _compile.sh_. The first one calculates the objective function. The interface with DEPP is provided by an interface class, which must be instantiated in the main program. The second file, is a bash script to compile _main.cpp_ and to generate the executable _fitness.x_.
 
 In order to run this example, execute the following steps:
-1. Download the configuration files here and copy them to _depp_input_;
+1. Download the configuration files [here](https://github.com/gbertoldo/DEPP/files/3331670/depp_input_example_2.zip) and copy them to _depp_input_;
 2. Open a terminal and change the directory to DEPP's root. Assuming it was installed at _~/Documents/DEPP_, one has
 
 `cd ~/Documents/DEPP`
@@ -123,4 +123,4 @@ Results are saved in _depp_output_ folder. Here are the output printed on screen
  1.7145119551234867E-06 : population convergence measure
  5.0000000000000001E-04 : tolerance for population convergence measure
 ```
-Your data will probably be different, since DE is a stochastic method.
+Observe how the DE-RSM strategy (6 generations)  reduced the number of iteration necessary to reach the converge criteria compared with pure DE strategy (43 generations).
