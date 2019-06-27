@@ -49,5 +49,4 @@ Current version of DEPP, however,  implements a modified algorithm. [This docume
 
 # How to contribute to DEPP development?
 
-
-
+[Fork](https://help.github.com/en/articles/fork-a-repo) this repository and start contributing to DEPP development.
