@@ -42,7 +42,8 @@ See [here](https://github.com/gbertoldo/DEPP/wiki/Worked-examples) how to use DE
 
 # How DEPP works?
 
-This paper like documentation gives a theoretical support about how DEPP works. Additionally, you can explore the source code documentation for more details.
+DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
+But current version of DEPP  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works. Additionally, you can explore the source code documentation for more details.
 
 ***
 
