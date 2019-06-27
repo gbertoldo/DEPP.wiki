@@ -36,14 +36,14 @@ In order to install DEPP, all you have to do is to compile the source code. DEPP
 
 # Worked examples
 
-See [here](https://github.com/gbertoldo/DEPP/wiki/Worked-examples) how to use DEPP.
+See [how to use DEPP.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
 
 ***
 
 # How DEPP works?
 
 DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
-But current version of DEPP  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works and how the source code is organized.
+But current version of DEPP  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how  the source code is organized and presents some examples.
 
 ***
 
