@@ -1,5 +1,6 @@
 # What is DEPP?
 
+
 DEPP is a software for non-linear optimization of objective functions constrained to a boxed domain. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written in the standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
 
 
@@ -43,7 +44,7 @@ See [how to use DEPP.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
 # How DEPP works?
 
 DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
-Current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how  the source code is organized and presents some examples.
+Current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how  the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
 
 ***
 
