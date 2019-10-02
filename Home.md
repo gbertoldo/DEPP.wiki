@@ -30,7 +30,7 @@ DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki
 
 # How to install DEPP?
 
-In order to install DEPP, all you have to do is to compile the source code. DEPP is currently prepared for Linux OS. But this is not really an issue, since Linux can be easily installed into another operating system through virtual machines. See, for instance, [how to install Debian on Windows](https://www.youtube.com/watch?v=6M1DivpQSdo), [how to install Ubuntu on Windows](https://www.youtube.com/watch?v=QbmRXJJKsvs), [how to install Linux Mint on Windows](https://www.youtube.com/watch?v=cPDNnpsdteU). We present  [here](https://github.com/gbertoldo/DEPP/wiki/How-to-install-DEPP-on-Linux-Mint-19.1) how to install DEPP on Linux Mint 19.1. We chose this linux distro because, at time this wiki was written, it was the leading one.
+In order to install DEPP, all you have to do is to compile the source code. DEPP is currently prepared for Linux OS. But this is not really an issue, since Linux can be easily installed into another operating system through virtual machines. See, for instance, [how to install Debian on Windows](https://www.youtube.com/watch?v=6M1DivpQSdo), [how to install Ubuntu on Windows](https://www.youtube.com/watch?v=QbmRXJJKsvs), [how to install Linux Mint on Windows](https://www.youtube.com/watch?v=cPDNnpsdteU). We present  [here](https://github.com/gbertoldo/DEPP/wiki/How-to-install-DEPP-on-Linux-Mint-19.1) how to install DEPP on Linux Mint 19.1. We chose this linux distro because, at time this wiki was written, it was the leading one. Installationg may be checked with the autoCheck.sh Bash script. Just type `bash autoCheck.sh` in the root folder of DEPP.
 
 
 ***
