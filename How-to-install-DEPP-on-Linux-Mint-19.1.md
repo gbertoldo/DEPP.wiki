@@ -7,6 +7,7 @@ Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
 `sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc`
 
 For running examples you will also need a C++ compiler:
+
 `sudo apt-get install g++`
 
 2. [Download](https://github.com/gbertoldo/DEPP) DEPP
