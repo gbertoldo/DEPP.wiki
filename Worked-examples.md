@@ -52,7 +52,7 @@ Finally, let's run this example:
 
 `./run.sh`
 
-Results are saved in _depp_output_ folder. Here are the output printed on screen:
+Results are saved into _depp_output_ folder. Here are the output printed on screen:
 ```
  ====================  SOLUTION  =====================
 
@@ -102,7 +102,7 @@ In order to run this example, execute the following steps:
 
 `./run.sh`
 
-Results are saved in _depp_output_ folder. Here are the output printed on screen:
+Results are saved into _depp_output_ folder. Here are the output printed on screen:
 ```
  ====================  SOLUTION  =====================
 
