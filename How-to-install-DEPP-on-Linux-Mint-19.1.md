@@ -1,12 +1,12 @@
 Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
 
-1. Open a terminal and install Fortran 2008 compiler and MPI:
+1. Open a terminal and install Fortran 2008 compiler and MPI (in this case, GNU Fortran >=7.4.0 and Open MPI >=2.1.1):
 
 `sudo apt-get install gfortran`
 
 `sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc`
 
-For running examples, you will also need a C++ compiler:
+For running examples, you will also need a C++ compiler (GNU C++ g++ >=7.4.0):
 
 `sudo apt-get install g++`
 
@@ -35,5 +35,9 @@ For running examples, you will also need a C++ compiler:
 7. Compile the source code
 
 `./compile.sh`
+
+8. Installation may be checked with the autoCheck.sh Bash script. Just enter 
+
+`bash autoCheck.sh`
 
 That's it! Now, let's see some [worked examples](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)...
