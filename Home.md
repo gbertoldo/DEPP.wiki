@@ -1,7 +1,7 @@
 # What is DEPP?
 
 
-DEPP is a software for non-linear optimization of objective functions constrained to a boxed domain. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written in the standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
+DEPP is a software for non-linear optimization of objective functions constrained to boxed domains. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written using standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
 
 
 ***
@@ -10,12 +10,12 @@ DEPP is a software for non-linear optimization of objective functions constraine
 # When is DEPP useful?
 
 Here are some circumstances where application of DEPP is useful:
-* Objective function exhibits several local optimum and one is interested in the global optimum. Although one can not ensure global optimum will be find, in general, heuristic approaches are less susceptible to be retained in local optimum;
+* Objective function exhibits several local optimum and one is interested in the global optimum. Although one cannot ensure global optimum will be found, in general, heuristic approaches are less susceptible to be retained in local optimum;
 * Objective function is poor precision calculated or is noisy;
 * Calculation of the objective function is susceptible to failures;
 * No gradient information about the objective function is available and numerical calculations of derivatives may lead to unacceptable errors;
 * Calculation of the objective function is computationally expensive, so parallelization can reduce significantly the optimization time;
-* Objective function is calculated through a “black box” code, so that the objective function calculator can not be merged into optimizer.
+* Objective function is calculated through a “black-box” code, so that the objective function calculator cannot be merged into optimizer.
 
 
 ***
@@ -30,7 +30,7 @@ DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki
 
 # How to install DEPP?
 
-In order to install DEPP, all you have to do is to compile the source code. DEPP is currently prepared for Linux OS. But this is not really an issue, since Linux can be easily installed into another operating system through virtual machines. See, for instance, [how to install Debian on Windows](https://www.youtube.com/watch?v=6M1DivpQSdo), [how to install Ubuntu on Windows](https://www.youtube.com/watch?v=QbmRXJJKsvs), [how to install Linux Mint on Windows](https://www.youtube.com/watch?v=cPDNnpsdteU). We present  [here](https://github.com/gbertoldo/DEPP/wiki/How-to-install-DEPP-on-Linux-Mint-19.1) how to install DEPP on Linux Mint 19.1. We chose this linux distro because, at time this wiki was written, it was the leading one. Installationg may be checked with the autoCheck.sh Bash script. Open a terminal and type `bash autoCheck.sh` in the root folder of DEPP.
+In order to install DEPP, all you have to do is to compile the source code. DEPP is currently prepared for Linux OS. But this is not really an issue, since Linux can be easily installed into another operating system through virtual machines. See, for instance, [how to install Debian on Windows](https://www.youtube.com/watch?v=6M1DivpQSdo), [how to install Ubuntu on Windows](https://www.youtube.com/watch?v=QbmRXJJKsvs), [how to install Linux Mint on Windows](https://www.youtube.com/watch?v=cPDNnpsdteU). We present  [here](https://github.com/gbertoldo/DEPP/wiki/How-to-install-DEPP-on-Linux-Mint-19.1) how to install DEPP on Linux Mint 19.1. We chose this linux distro because, at time this wiki was written, it was the leading one. Installation may be checked with the autoCheck.sh Bash script. Open a terminal and type `bash autoCheck.sh` in the root folder of DEPP.
 
 
 ***
