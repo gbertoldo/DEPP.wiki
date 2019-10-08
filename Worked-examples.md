@@ -5,7 +5,7 @@ Before running examples, let's take an overview of the folder structure of DEPP:
 * **depp_output**: directory to output solution when DEPP runs;
 * **depp_src:** directory that contains the source code;
 * **interface:** directory for interfacing DEPP with the external program that calculates the objective function;
-* **.:** the root directory contains three bash scripts, _autoCheck.sh_,  _compile.sh_ and _run.sh_, to check installation, compile the source code and run DEPP, respectively.
+* **.:** the root directory contains three bash scripts, _autoCheck.sh_,  _compile.sh_ and _run.sh_, to check the installation, compile the source code and run DEPP, respectively.
 
 # Example 1
 
@@ -15,7 +15,7 @@ In this first example, we will maximize the sphere function
 
 Both variables <img src="https://user-images.githubusercontent.com/18385168/60202172-6907b900-9820-11e9-87ca-56c3a98827b4.png" width="70"> are constrained to the interval [-5.12, 5.12]. The expected solution is <img src="https://user-images.githubusercontent.com/18385168/60202173-6907b900-9820-11e9-919e-1e8d5c79d1f7.png" width="140">.
 
-We will configure DEPP to use pure DE algorithm. DEPP configuration files are within _depp_input_ folder. For now, the configuration files of interest are
+We will configure DEPP to use a pure DE algorithm. DEPP configuration files are within _depp_input_ folder. For now, the configuration files of interest are
 * **input_file.txt:** contains the file name of the main input file (parameters_main.txt);
 * **parameters_main.txt:** contains general configuration parameters of DEPP;
 * **parameters_de.txt:** contains parameters of Differential Evolution (DE) algorithm.
@@ -31,9 +31,9 @@ In general, inputs are self-explanatory. So we will focus on specific points. Le
                                            2 &                     nu  &  Number of unknowns
                            parameters_de.txt &   search_strategy_conf  &  Search strategy configuration file
 ```
-Variable _fdir_ contains the folder name where the executable that calculates the objective function is. The name of the executable that calculates the objetive function is stored in _ffit_ variable. In the current example, objective function depends on two variables, so _nu=2_. In order to define the pure DE search strategy, we set variable _search_strategy_conf_ to the file which contains the pure DE parameters, _i.e._, _parameters_de.txt_.
+Variable _fdir_ contains the folder name where the executable that calculates the objective function is. The name of the executable that calculates the objective function is stored in _ffit_ variable. In the current example, the objective function depends on two variables, so _nu=2_. In order to define the pure DE search strategy, we set variable _search_strategy_conf_ to the file which contains the pure DE parameters, _i.e._, _parameters_de.txt_.
 
-Now, let's take a look at the code for calculation of the objective function. As set in _parameters_main.txt_, this code is within _interface/Fortran2008_ folder. This folder contains three files:
+Now, let's take a look at the code for calculation of the objective function. As defined in _parameters_main.txt_, this code is within _interface/Fortran2008_ folder. This folder contains three files:
 1. **depp_interface.f90**: a Fortran module to interface DEPP with the code that calculates the objective function;
 1. **Fortran2008.f90**: the code that calculates the objective function;
 1. **compile.sh**: a bash script to compile _depp_interface_.f90 and _Fortran2008.f90_ and that generates the executable _fitness.x_.
@@ -86,7 +86,7 @@ DEPP configuration file _parameters_main.txt_ will have the following changes:
 ```
 Note that the search strategy DE-RSM is defined in a new file named _parameters_de_rsm.txt_. This file contains the parameter of DE-RSM coupling and depends on _parameters_de.txt_ and _parameters_rsm.txt_, which contain the configuration parameters of DE and RSM, respectively.
 
-Folder _interface/C++_ contains two files: _main.cpp_ and _compile.sh_. The first one calculates the objective function. The interface with DEPP is provided by an interface class, which must be instantiated in the main program. The second file, is a bash script to compile _main.cpp_ and to generate the executable _fitness.x_.
+Folder _interface/C++_ contains two files: _main.cpp_ and _compile.sh_. The first one calculates the objective function. The interface with DEPP is provided by an interface class, which must be instantiated in the main program. The second file is a bash script to compile _main.cpp_ and to generate the executable _fitness.x_.
 
 In order to run this example, execute the following steps:
 1. Download the configuration files [here](https://github.com/gbertoldo/DEPP/files/3331670/depp_input_example_2.zip) and copy them to _depp_input_;
