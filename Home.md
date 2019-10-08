@@ -1,7 +1,7 @@
 # What is DEPP?
 
 
-DEPP is a software for non-linear optimization of objective functions constrained to boxed domains. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written using standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
+DEPP software performs non-linear optimization of objective functions constrained to boxed domains. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written using standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
 
 
 ***
@@ -9,7 +9,7 @@ DEPP is a software for non-linear optimization of objective functions constraine
 
 # When is DEPP useful?
 
-Here are some circumstances where application of DEPP is useful:
+Here are some circumstances where the application of DEPP is useful:
 * Objective function exhibits several local optimum and one is interested in the global optimum. Although one cannot ensure global optimum will be found, in general, heuristic approaches are less susceptible to be retained in local optimum;
 * Objective function is poor precision calculated or is noisy;
 * Calculation of the objective function is susceptible to failures;
@@ -23,7 +23,7 @@ Here are some circumstances where application of DEPP is useful:
 
 # When is DEPP not useful?
 
-DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki/Quasi-Newton_method) when the objective function is smooth and has few local optimum.
+DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki/Quasi-Newton_method) when the objective function is smooth and has few local optima.
 
 ***
 
@@ -44,7 +44,7 @@ See [how to use DEPP.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
 # How DEPP works?
 
 DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
-Current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how  the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
+The current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
 
 ***
 
