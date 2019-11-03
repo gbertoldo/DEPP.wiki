@@ -1,3 +1,19 @@
+Pre-requisites
+--------------
+In order to install and test DEPP, you will need gfortran (in this case, GNU Fortran >=7.4.0),  Open MPI (>=2.1.1) and C++ compiler (GNU C++ g++ >=7.4.0). These packages are installed 
+
+Ubuntu 18.04/Linux Mint 19.1
+`sudo apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
+
+Debian 10
+`su && apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
+
+Fedora
+`sudo yum install gfortran g++ openmpi-devel openmpi`
+
+OpenSUSE
+`sudo zypper install gcc-fortran gcc-c++ openmpi3-devel; . /usr/lib64/mpi/gcc/openmpi3/bin/mpivars.sh`
+
 Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
 
 1. Open a terminal and install Fortran 2008 compiler and MPI (in this case, GNU Fortran >=7.4.0 and Open MPI >=2.1.1):
@@ -5,7 +21,7 @@ Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
 `sudo apt-get install gfortran`
 
 `sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc`
-
+sudo apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++
 For running examples, you will also need a C++ compiler (GNU C++ g++ >=7.4.0):
 
 `sudo apt-get install g++`
