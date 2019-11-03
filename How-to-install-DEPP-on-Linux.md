@@ -7,13 +7,9 @@ In order to install and test DEPP, you will need:
 
 The installation of these packages is system dependent. Here are the instructions to install the packages for some tested linux distros: 
 
-**Ubuntu 18.04 / Linux Mint 19.1 / LMDE 3**
+**Debian 10 / Ubuntu 18.04 / Linux Mint 19.1 / LMDE 3**
 
 `sudo apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
-
-**Debian 10**
-
-`su && apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
 
 **Fedora**
 
