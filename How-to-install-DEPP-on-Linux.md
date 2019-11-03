@@ -1,59 +1,78 @@
-Pre-requisites
---------------
-In order to install and test DEPP, you will need gfortran (in this case, GNU Fortran >=7.4.0),  Open MPI (>=2.1.1) and C++ compiler (GNU C++ g++ >=7.4.0). These packages are installed 
+## Pre-requisites
+In order to install and test DEPP, you will need: 
 
-Ubuntu 18.04/Linux Mint 19.1
+* gfortran (GNU Fortran >=7.4.0);  
+* Open MPI (>=2.1.1) and 
+* g++ (GNU C++ compiler g++ >=7.4.0). 
+
+The installation of these packages is system dependent. Here are the instructions to install the packages for some tested linux distros: 
+
+**Ubuntu 18.04 / Linux Mint 19.1 / LMDE 3**
+
 `sudo apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
 
-Debian 10
+**Debian 10**
+
 `su && apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
 
-Fedora
+**Fedora**
+
 `sudo yum install gfortran g++ openmpi-devel openmpi`
 
-OpenSUSE
+**OpenSUSE**
+
 `sudo zypper install gcc-fortran gcc-c++ openmpi3-devel; . /usr/lib64/mpi/gcc/openmpi3/bin/mpivars.sh`
 
-Here we explain how to install DEPP on Linux Mint 19.1. So, let's go!
+## DEPP installation
 
-1. Open a terminal and install Fortran 2008 compiler and MPI (in this case, GNU Fortran >=7.4.0 and Open MPI >=2.1.1):
+1. [Download](https://github.com/gbertoldo/DEPP) DEPP
 
-`sudo apt-get install gfortran`
-
-`sudo apt-get install libopenmpi-dev openmpi-bin openmpi-doc`
-sudo apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++
-For running examples, you will also need a C++ compiler (GNU C++ g++ >=7.4.0):
-
-`sudo apt-get install g++`
-
-2. [Download](https://github.com/gbertoldo/DEPP) DEPP
-
-3. Move the downloaded file to a folder of your preference. Here, we copied it from ~/Downloads to ~/Documents.
+2. Move the downloaded file to a folder of your preference. Here, we copied it from ~/Downloads to ~/Documents.
 
 `mv ~/Downloads/DEPP-master.zip ~/Documents/DEPP-master.zip`
 
-4. Extract DEPP
+3. Extract DEPP
 
 `cd ~/Documents`
 
 `unzip DEPP-master.zip`
 
-5. Rename DEPP-master to DEPP:
+4. Rename DEPP-master to DEPP:
 
 `mv DEPP-master DEPP`
 
-6. Enter into DEPP folder and make all scripts executable:
+5. Enter DEPP source code folder:
 
-`cd ./DEPP`
+`cd ./DEPP/src`
 
-`chmod u+x ./depp_src/compile.sh ./compile.sh ./run.sh ./interface/C++/compile.sh ./interface/Fortran2008/compile.sh ./interface/Functions/compile.sh`
+6. Compile the source code:
 
-7. Compile the source code
+`sh ./compile.sh`
 
-`./compile.sh`
+_compile.sh_ is a shell script that compiles the source code and moves the executable _depp.x_ to _../bin_ folder.
 
-8. Installation may be checked with the autoCheck.sh Bash script. Just enter 
+7. Add the path to _depp.x_ to the system PATH variable:
 
-`bash autoCheck.sh`
+`cd ../bin`
 
-That's it! Now, let's see some [worked examples](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)...
+`PATHTODEPP=$(echo 'export PATH=$PATH:"'$PWD'"')`
+
+`echo $PATHTODEPP >> $HOME/.bashrc`
+
+`source ~/.bashrc`
+
+## Installation check
+
+You may check if _depp.x_ was correctly installed by running _test_install.sh_ script available in _./test_ folder. Continuing from the last directory, run 
+
+`cd ../test`
+
+`sh test_install.sh`
+
+If no problem occur, the shell script returns a success installation message.
+
+## Code verification
+
+You may also check if code is correctly implemented by running _test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solution are known. The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a success message is printed. 
+
+`sh test.sh`
