@@ -11,11 +11,11 @@ The installation of these packages is system dependent. Here are the instruction
 
 `sudo apt-get install gfortran libopenmpi-dev openmpi-bin openmpi-doc g++`
 
-**Fedora**
+**Fedora 31**
 
 `sudo yum install gfortran g++ openmpi-devel openmpi`
 
-**OpenSUSE**
+**OpenSUSE Leap 15.1**
 
 `sudo zypper install gcc-fortran gcc-c++ openmpi3-devel; . /usr/lib64/mpi/gcc/openmpi3/bin/mpivars.sh`
 
