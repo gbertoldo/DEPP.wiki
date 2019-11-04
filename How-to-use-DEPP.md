@@ -12,7 +12,7 @@ DEPP communicates with the external fitness calculator (or simply fitness calcul
 
 `<fitness calculator> <path and name of the parameters file>`
 
-Each thread recieves a different file corresponding to a trail solution **X**. 
+Each thread recieves a different file corresponding to a trial solution **X**. 
 
 This parameters file is structured as follows:
 
