@@ -28,6 +28,14 @@ DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki
 ***
 
 
+# How DEPP works?
+
+DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
+The current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
+
+
+***
+
 # How to install DEPP?
 
 In order to install DEPP, all you have to do is to compile the source code. DEPP is currently prepared for Linux OS. But this is not really an issue, since Linux can be easily installed into another operating system through virtual machines. See, for instance, [how to install Debian on Windows](https://www.youtube.com/watch?v=6M1DivpQSdo), [how to install Ubuntu on Windows](https://www.youtube.com/watch?v=QbmRXJJKsvs), [how to install Linux Mint on Windows](https://www.youtube.com/watch?v=cPDNnpsdteU). See [how to install DEPP on Linux](https://github.com/gbertoldo/DEPP/wiki/How-to-install-DEPP-on-Linux). 
@@ -35,16 +43,16 @@ In order to install DEPP, all you have to do is to compile the source code. DEPP
 
 ***
 
+# How to use DEPP?
+
+Learn how to setup the optimization algorithm, constraints, stopping condition, the interface for the fitness calculator program and how to run DEPP.
+
+***
+
 # Worked examples
 
 See [how to use DEPP.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
 
-***
-
-# How DEPP works?
-
-DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
-The current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
 
 ***
 
