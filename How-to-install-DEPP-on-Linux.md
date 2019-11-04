@@ -59,16 +59,16 @@ _compile.sh_ is a shell script that compiles the source code and moves the execu
 
 ## Installation check
 
-You may check if _depp.x_ was correctly installed by running _test_install.sh_ script available in _./test_ folder. Continuing from the last directory, run 
+You may check if _depp.x_ was correctly installed by running _install_test.sh_ script available in _./test_ folder. Move to _test_ folder and run the script: 
 
 `cd ../test`
 
-`sh test_install.sh`
+`bash install_test.sh`
 
-If no problem occur, the shell script returns a success installation message.
+This script runs three examples that comes with DEPP. If no problem occur, the shell script returns a success installation message.
 
 ## Code verification
 
-You may also check if code is correctly implemented by running _test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solution are known. The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a success message is printed. 
+You may also check if code is correctly implemented by running _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solution are known. The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a success message is printed. 
 
-`sh test.sh`
+`sh verification_test.sh`
