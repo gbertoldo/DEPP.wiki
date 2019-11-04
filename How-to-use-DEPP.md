@@ -1,14 +1,18 @@
 How to run DEPP
 ===============
-To run DEPP in parallel, just enter the following command
+To run DEPP, enter the following command on a command-line terminal
 
     mpirun -np <number-of-threads> depp.x <depp-config-file>
 
-where *depp-config-file* is the configuration file (see *DEPP configuration file* section).
+where *depp-config-file* is a DEPP configuration file (see *DEPP configuration file* section bellow). The configuration file must provide information such as the parameters of the optimization method, constraints, stopping condition criteria and the path to the external program that calculates fitness function.
 
 DEPP interfacing
 ================
-DEPP communicates with external fitness calculator (or simply external program) through files. DEPP calls external program and pass to it, by argument of the command-line, the path and name of the file containing the trial vector (and other information). This parameter file is structured as
+DEPP communicates with the external fitness calculator (or simply fitness calculator) through files. DEPP calls several instances of the fitness calculator by command line and passes to them the full path and the name of the parameters file, _e.g._ 
+
+`<fitness calculator> <i-th full path and name of the parameters file>`
+
+This parameters file is structured as follows:
 
 <u>Parameters file (written by DEPP and read by external program)</u>
 >         <path/filename> = arqfit: name of the file for fitness
