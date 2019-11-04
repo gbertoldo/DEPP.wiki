@@ -1,7 +1,7 @@
 # What is DEPP?
 
 
-DEPP software performs non-linear optimization of objective functions constrained to boxed domains. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written using standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
+DEPP software performs non-linear optimization of fitness functions constrained to boxed domains. It is based on the [Differential Evolution](https://en.wikipedia.org/wiki/Differential_evolution) heuristic coupled with a [Response Surface Methodology](https://en.wikipedia.org/wiki/Response_surface_methodology). The source code is written using standard Fortran 2008 with MPI, which allows parallelization. This code takes advantage of the Object-Oriented Paradigm and was designed to simplify the implementation of new optimization methods.
 
 
 ***
@@ -10,12 +10,12 @@ DEPP software performs non-linear optimization of objective functions constraine
 # When is DEPP useful?
 
 Here are some circumstances where the application of DEPP is useful:
-* Objective function exhibits several local optimum and one is interested in the global optimum. Although one cannot ensure global optimum will be found, in general, heuristic approaches are less susceptible to be retained in local optimum;
-* Objective function is poor precision calculated or is noisy;
-* Calculation of the objective function is susceptible to failures;
-* No gradient information about the objective function is available and numerical calculations of derivatives may lead to unacceptable errors;
-* Calculation of the objective function is computationally expensive, so parallelization can reduce significantly the optimization time;
-* Objective function is calculated through a “black-box” code, so that the objective function calculator cannot be merged into optimizer.
+* Fitness function exhibits several local optimum and one is interested in the global optimum. Although one cannot ensure global optimum will be found, in general, heuristic approaches are less susceptible to be retained in local optimum;
+* Fitness function is poor precision calculated or is noisy;
+* Calculation of the fitness function is susceptible to failures;
+* No gradient information about the fitness function is available and numerical calculations of derivatives may lead to unacceptable errors;
+* Calculation of the fitness function is computationally expensive, so parallelization can reduce significantly the optimization time;
+* Fitness function is calculated through a “black-box” code, so that the fitness function calculator cannot be merged into optimizer.
 
 
 ***
@@ -23,7 +23,7 @@ Here are some circumstances where the application of DEPP is useful:
 
 # When is DEPP not useful?
 
-DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki/Quasi-Newton_method) when the objective function is smooth and has few local optima.
+DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki/Quasi-Newton_method) when the fitness function is smooth and has few local optima.
 
 ***
 
@@ -45,13 +45,13 @@ In order to install DEPP, all you have to do is to compile the source code. DEPP
 
 # How to use DEPP?
 
-Learn how to setup the optimization algorithm, constraints, stopping condition, the interface for the fitness calculator program and how to run DEPP.
+[Learn](https://github.com/gbertoldo/DEPP/wiki/How-to-use-DEPP) how to setup the optimization algorithm, constraints, stopping condition, the interface for the fitness calculator program and how to run DEPP.
 
 ***
 
 # Worked examples
 
-See [how to use DEPP.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
+See some [worked examples using DEPP.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
 
 
 ***
