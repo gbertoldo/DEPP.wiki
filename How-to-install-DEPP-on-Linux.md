@@ -43,7 +43,7 @@ The installation of these packages is system dependent. Here are the instruction
 
 6. Compile the source code:
 
-`sh ./compile.sh`
+`bash ./compile.sh`
 
 _compile.sh_ is a shell script that compiles the source code and moves the executable _depp.x_ to _../bin_ folder.
 
@@ -71,4 +71,4 @@ This script runs three examples that comes with DEPP. If no problem occur, the s
 
 You may also check if code is correctly implemented by running _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solution are known. The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a success message is printed. 
 
-`sh verification_test.sh`
+`bash verification_test.sh`
