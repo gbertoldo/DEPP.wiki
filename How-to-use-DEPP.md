@@ -36,7 +36,7 @@ Fitness calculator must write results according to the following structure
       <value> = Fitness
       <value> = Exit status 
 ```
-The first entry is the value of the fitness function. The second one is an exit status code, where '0' means success, '1' means failure and '2' asks DEPP to generate another trial vector.
+The first entry is the value of the fitness function. The second one is an exit status code, where '0' means success, '1' means failure and '2' asks DEPP to generate another trial vector. Code '2' is useful when the fitness calculator evaluates that more complex constraints are not satisfied.
 
 DEPP configuration file
 =======================
