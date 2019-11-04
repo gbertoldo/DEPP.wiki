@@ -51,7 +51,7 @@ In order to install DEPP, all you have to do is to compile the source code. DEPP
 
 # Worked examples
 
-Learn DEPP by [worked examples.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
+Learn how to use DEPP by [worked examples.](https://github.com/gbertoldo/DEPP/wiki/Worked-examples)
 
 
 ***
