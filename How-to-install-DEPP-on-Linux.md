@@ -33,11 +33,14 @@ Then, load MPI module
 
 `module load mpi/openmpi-x86_64`
 
-Put last command at the end of _~/.bashrc_ file.
+Copy and past last command to the end of _~/.bashrc_ file.
 
 **OpenSUSE Leap 15.1**
 
-`sudo zypper install gcc-fortran gcc-c++ openmpi3-devel; . /usr/lib64/mpi/gcc/openmpi3/bin/mpivars.sh`
+`sudo zypper install gcc-fortran gcc-c++ openmpi3-devel`
+`. /usr/lib64/mpi/gcc/openmpi3/bin/mpivars.sh`
+
+Copy and past last command to the end of _~/.bashrc_ file.
 
 ## DEPP installation
 
