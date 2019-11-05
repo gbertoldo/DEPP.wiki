@@ -29,7 +29,7 @@ dot  module-git  module-info  modules  null  use.own
 mpi/openmpi-x86_64 
 ```
 
-Then load MPI module
+Then, load MPI module
 
 `module load mpi/openmpi-x86_64`
 
