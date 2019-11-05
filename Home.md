@@ -45,7 +45,7 @@ In order to install DEPP, all you have to do is to compile the source code. DEPP
 
 # How to use DEPP?
 
-[Learn](https://github.com/gbertoldo/DEPP/wiki/How-to-use-DEPP) how to setup the optimization algorithm, constraints, stopping condition, the interface for the fitness calculator program and how to run DEPP.
+[Learn](https://github.com/gbertoldo/DEPP/wiki/How-to-use-DEPP) how to set up the optimization algorithm, constraints, stopping condition, the interface for the fitness calculator program, and how to run DEPP.
 
 ***
 
