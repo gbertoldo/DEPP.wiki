@@ -98,7 +98,7 @@ You may also check if the code is correctly implemented by running the _verifica
 * Sphere function (Coley, page 38, 1999);
 * A modified sphere function that intentionally suffers failures during optimization. This function tests the code capability to handle failures;
 * Rotated ellipsoid function (Feoktistov, page 164, 2006);
-* Rosenbrock function (Feoktistov, page 160, 2006)
+* Rosenbrock function (Feoktistov, page 160, 2006).
 
 The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a successful message is printed. 
 
