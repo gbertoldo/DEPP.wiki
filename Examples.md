@@ -8,44 +8,60 @@ In this first example, we will maximize the sphere function
 
 Both variables <img src="https://user-images.githubusercontent.com/18385168/60202172-6907b900-9820-11e9-87ca-56c3a98827b4.png" width="70"> are constrained to the interval [-5.12, 5.12]. The expected solution is <img src="https://user-images.githubusercontent.com/18385168/60202173-6907b900-9820-11e9-919e-1e8d5c79d1f7.png" width="140">.
 
-We will configure DEPP to use a pure DE algorithm. DEPP configuration files are within _depp_input_ folder. For now, the configuration files of interest are
-* **input_file.txt:** contains the file name of the main input file (parameters_main.txt);
-* **parameters_main.txt:** contains general configuration parameters of DEPP;
-* **parameters_de.txt:** contains parameters of Differential Evolution (DE) algorithm.
+All files we need are in _./examples/Fortran2008/_ folder:
 
-By analyzing the configuration files, you will note that data must follow the input pattern: 
-```value & variable & description```, 
-where '&' is the separation field delimiter. Lines that do not follow this pattern are treated as comments.
+* **Fortran2008.f90**: this is the code that calculates the fitness function. It contains a Fortran module to manage interfacing with DEPP. This file may be used as a template to implement other fitness functions;
+* **compile.sh**: this shell script generates the executable _fitness.x_ that will be used by DEPP to perform fitness function calculation;
+* **depp_parameters.txt**: this is the DEPP's configuration file;
+* **clear.sh**: this shell script restores the directory to its original state.
 
-In general, inputs are self-explanatory. So we will focus on specific points. Let's examine some inputs of _parameters_main.txt_:
+The first step is to generate the executable _fitness.x_. In a command line terminal, change directory to _./examples/Fortran2008/_, and run the following command
+
+`bash compile.sh` 
+
+Now we must tell DEPP where to find the fitness calculator. Open the configuration file _depp_parameters.txt_, and find out the variables _fdir_ and _ffit_. They must be set as
 ```
-                  $PWD/interface/Fortran2008 &                   fdir  &  Name of working directory for fitness calculation
-                                   fitness.x &                   ffit  &  Name of executable for fitness calculation
-                                           2 &                     nu  &  Number of unknowns
-                           parameters_de.txt &   search_strategy_conf  &  Search strategy configuration file
+     $PWD &                   fdir  &  Name of working directory for fitness calculation
+fitness.x &                   ffit  &  Name of executable for fitness calculation
 ```
-Variable _fdir_ contains the folder name where the executable that calculates the objective function is. The name of the executable that calculates the objective function is stored in _ffit_ variable. In the current example, the objective function depends on two variables, so _nu=2_. In order to define the pure DE search strategy, we set variable _search_strategy_conf_ to the file which contains the pure DE parameters, _i.e._, _parameters_de.txt_.
+The value _$PWD_ instructs DEPP to search fitness calculator in the current directory and _ffit_ gives the name of the executable.
 
-Now, let's take a look at the code for calculation of the objective function. As defined in _parameters_main.txt_, this code is within _interface/Fortran2008_ folder. This folder contains three files:
-1. **depp_interface.f90**: a Fortran module to interface DEPP with the code that calculates the objective function;
-1. **Fortran2008.f90**: the code that calculates the objective function;
-1. **compile.sh**: a bash script to compile _depp_interface_.f90 and _Fortran2008.f90_ and that generates the executable _fitness.x_.
+This example applies a pure Differential Evolution optimization. This is translated as 
+```
+DE/RAND/1 &        search_strategy  &  Search strategy model
+```
+in the configuration file. There are two parameters to configure DE search strategy: _DE/RAND/1-dif_ and _DE/RAND/1-crs_. They are set in the section _PARAMETERS OF DE/RAND/1 SEARCH STRATEGY_ of the configuration file.
 
-Finally, let's run this example:
-1. Download the DEPP configuration files [here](https://github.com/gbertoldo/DEPP/files/3331402/depp_input_example_1.zip) and copy them to _depp_input_ folder.
-2. Open a terminal and change the directory to DEPP's root. Assuming it was installed at _~/Documents/DEPP_, one has
+Use _lower_bound_ and _upper_bound_ variables to setup constraints for <img src="https://user-images.githubusercontent.com/18385168/60202172-6907b900-9820-11e9-87ca-56c3a98827b4.png" width="70">. In this case, we have
+```
+-5.12d0 -5.12d0 &             lower_bound  &  Components of the lower bound vector.                                       
+ 5.12d0  5.12d0 &             upper_bound  &  Components of the upper bound vector.
+```
+When all components of the constraint vectors are equal, the last two previous lines may be simplified to
+```
+-5.12d0 &             lower_bound  &  Components of the lower bound vector.                                       
+ 5.12d0 &             upper_bound  &  Components of the upper bound vector.
+```
 
-`cd ~/Documents/DEPP`
+The stopping condition is a composition of three models, which means that DEPP will stop if any of the models is satisfied: 
 
-3. Compile the code that calculates the objective function:
+- _max_generations_: stops if number of generations exceeds ng 
+- _no_improvement_: stops if the best fitness is not improved within GNoAcc generations
+- _p_measure_: stops if p-measure of Feoktistov is satisfied within tolerance ptol
 
-`cd ./interface/Fortran2008 && ./compile.sh && cd ../../`
+Parameter are defined to
+```
+          200 &       ng  &  Maximum number of generations (Model: max_generations)
+           40 &   GNoAcc  &  Max. num. of gen. before stopping if no improvement was found (Model: no_improvement)
+dimensionless &      kpm  &  Kind of population convergence measure (Model: p_measure)
+     0.0005d0 &     ptol  &  Tolerance for the population convergence measure (Model: p_measure)
+```
 
-4. Run DEPP using _run.sh_ script (note: by editing run.sh you can change the number of threads applied. By default, four threads are used.):
+Now, it is time to run DEPP. Enter the following command to run DEPP using four threads:
 
-`./run.sh`
+`mpirun -np 4 depp.x depp_parameters.txt`
 
-Results are saved into _depp_output_ folder. Here is the output printed on screen:
+During optimization, results are saved in _depp_output_ folder. Here is the output printed on screen:
 ```
  ====================  SOLUTION  =====================
 
@@ -68,34 +84,32 @@ Results are saved into _depp_output_ folder. Here is the output printed on scree
 ```
 Your data will probably be different, since DE is a stochastic method.
 
+After running this example, we suggest you to clean the directory:
+
+`bash clear.sh`
+
 # Example 2
 
 This example solves the same optimization problem as Example 1, except now we will apply a different optimization strategy: Differential Evolution coupled to a Response Surface Methodology. Moreover, the source code that calculates the objective function is written in C++ language, in order to show how other programming languages may be applied.
 
-DEPP configuration file _parameters_main.txt_ will have the following changes:
+All files we need are in _./examples/C++/_ folder:
+
+* **main.cpp**: this is the code that calculates the fitness function. It contains a class to manage interfacing with DEPP. This file may also be used as a template to implement other fitness functions;
+* **compile.sh**: this shell script generates the executable _fitness.x_ that will be used by DEPP to perform fitness function calculation;
+* **depp_parameters.txt**: this is the DEPP's configuration file;
+* **clear.sh**: this shell script restores the directory to its original state.
+
+DE-RSM search strategy is set through the following line in the configuration file:
 ```
-                          $PWD/interface/C++ &                   fdir  &  Name of working directory for fitness calculation
-                       parameters_de_rsm.txt &   search_strategy_conf  &  Search strategy configuration file
+DE-RSM &        search_strategy  &  Search strategy model
 ```
-Note that the search strategy DE-RSM is defined in a new file named _parameters_de_rsm.txt_. This file contains the parameter of DE-RSM coupling and depends on _parameters_de.txt_ and _parameters_rsm.txt_, which contain the configuration parameters of DE and RSM, respectively.
+The remaining parameters to configure DE-RSM search strategy are given in the section _PARAMETERS OF DE-RSM SEARCH STRATEGY_ of the configuration file.
 
-Folder _interface/C++_ contains two files: _main.cpp_ and _compile.sh_. The first one calculates the objective function. The interface with DEPP is provided by an interface class, which must be instantiated in the main program. The second file is a bash script to compile _main.cpp_ and to generate the executable _fitness.x_.
+Now, lets compile the fitness fuction calculator, and run DEPP in parallell using 4 threads:
+`bash compile.sh`
+`mpirun -np depp.x depp_parameters.txt`
 
-In order to run this example, execute the following steps:
-1. Download the configuration files [here](https://github.com/gbertoldo/DEPP/files/3331670/depp_input_example_2.zip) and copy them to _depp_input_;
-2. Open a terminal and change the directory to DEPP's root. Assuming it was installed at _~/Documents/DEPP_, one has
-
-`cd ~/Documents/DEPP`
-
-3. Compile the code that calculates the objective function:
-
-`cd ./interface/C++ && ./compile.sh && cd ../../`
-
-4. Run DEPP using _run.sh_ script (note: by editing run.sh you can change the number of threads applied. By default, four threads are used.):
-
-`./run.sh`
-
-Results are saved into _depp_output_ folder. Here is the output printed on screen:
+Results are saved in _depp_output_ folder. Here is the output printed on screen:
 ```
  ====================  SOLUTION  =====================
 
@@ -117,3 +131,7 @@ Results are saved into _depp_output_ folder. Here is the output printed on scree
  5.0000000000000001E-04 : tolerance for population convergence measure
 ```
 Observe how the DE-RSM strategy reduced the number of iteration necessary to reach the converge criteria and improved the precision of the solution compared with pure DE strategy.
+
+After running this example, we suggest you to clean the directory:
+
+`bash clear.sh`
