@@ -63,9 +63,7 @@ Steps 5 to 7 are automated through the shell script _install.sh_. To use this sc
 
 ## Installation check
 
-You may check if _depp.x_ was correctly installed by running the _install_test.sh_ script available in _./test_ folder. Change directory to _test_ and run the script: 
-
-`cd ../test`
+You may check if _depp.x_ was correctly installed by running the _install_test.sh_ script available in _./test_ folder. Change directory to _./test_ and run the script: 
 
 `bash install_test.sh`
 
@@ -73,8 +71,18 @@ This script checks if _depp.x_ is accessible and runs three examples that come w
 
 ## Code verification
 
-You may also check if code is correctly implemented by running _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solution are known. The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a success message is printed. 
+You may also check if code is correctly implemented by running _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solutions are known. The optimization functions are:
+* Sphere function (Coley, page 38, 1999);
+* A modified sphere function that intentionally suffers failures during optimization. This function tests the code capability to handle failures;
+* Rotated ellipsoid function (Feoktistov, page 164, 2006);
+* Rosenbrock function (Feoktistov, page 160, 2006)
+
+The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a successful message is printed. 
+
+To run code verification test, change directory to _./test_ and enter the following command:
 
 `bash verification_test.sh`
 
-![test fig](doc/fig/function09.png)
+### References
+- Coley, D. A. _An Introduction to Genetic Algorithms for Scientists and Engineers._ World Scientific, 1999.
+- Feoktistov, V. _Differential evolution: in search of solutions._ Springer Science+Business Media, c2006
