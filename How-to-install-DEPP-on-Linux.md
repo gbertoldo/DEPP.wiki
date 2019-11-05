@@ -5,7 +5,7 @@ In order to install and test DEPP, you will need:
 * Open MPI (>=2.1.1) and 
 * g++ (GNU C++ compiler g++ >=7.4.0). 
 
-The installation of these packages is system dependent. Here are the instructions to install the packages for some tested linux distros: 
+The installation of these packages is system dependent. Here are the instructions to install them on some tested Linux distros: 
 
 **Debian 10 / Ubuntu 18.04 / Linux Mint 19.1 / LMDE 3**
 
@@ -57,18 +57,24 @@ _compile.sh_ is a shell script that compiles the source code and moves the execu
 
 `source ~/.bashrc`
 
+Steps 5 to 7 are automated through the shell script _install.sh_. To use this script, just enter the following command in the root of DEPP folder:
+
+`bash ./install.sh` 
+
 ## Installation check
 
-You may check if _depp.x_ was correctly installed by running _install_test.sh_ script available in _./test_ folder. Move to _test_ folder and run the script: 
+You may check if _depp.x_ was correctly installed by running the _install_test.sh_ script available in _./test_ folder. Change directory to _test_ and run the script: 
 
 `cd ../test`
 
 `bash install_test.sh`
 
-This script runs three examples that comes with DEPP. If no problem occur, the shell script returns a success installation message.
+This script checks if _depp.x_ is accessible and runs three examples that come with DEPP. If no problem occurs, the shell script returns a successful installation message.
 
 ## Code verification
 
 You may also check if code is correctly implemented by running _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solution are known. The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a success message is printed. 
 
 `bash verification_test.sh`
+
+![test fig](function09.png "UGS Splash Image")
