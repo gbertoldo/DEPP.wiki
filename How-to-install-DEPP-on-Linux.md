@@ -71,7 +71,7 @@ This script checks if _depp.x_ is accessible and runs three examples that come w
 
 ## Code verification
 
-You may also check if code is correctly implemented by running _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solutions are known. The optimization functions are:
+You may also check if the code is correctly implemented by running the _verification_test.sh_ shell script available in _./test_ folder. This script runs DEPP to solve four optimization problems whose analytical solutions are known. The optimization functions are:
 * Sphere function (Coley, page 38, 1999);
 * A modified sphere function that intentionally suffers failures during optimization. This function tests the code capability to handle failures;
 * Rotated ellipsoid function (Feoktistov, page 164, 2006);
@@ -79,7 +79,7 @@ You may also check if code is correctly implemented by running _verification_tes
 
 The program compares the numerical to the analytical solution. If the absolute difference is less than a prescribed tolerance, a successful message is printed. 
 
-To run code verification test, change directory to _./test_ and enter the following command:
+To run the code verification test, change directory to _./test_ and enter the following command:
 
 `bash verification_test.sh`
 
