@@ -13,7 +13,25 @@ The installation of these packages is system dependent. Here are the instruction
 
 **Fedora 31**
 
-`sudo yum install gfortran g++ openmpi-devel openmpi`
+`sudo yum install gcc-gfortran gcc-g++ openmpi-devel openmpi`
+
+Check if MPI module is available
+
+`module avail`
+
+Last command returns something like
+
+```
+------------------------ /usr/share/Modules/modulefiles ------------------------
+dot  module-git  module-info  modules  null  use.own  
+
+---------------------------- /usr/share/modulefiles ----------------------------
+mpi/openmpi-x86_64 
+```
+
+Then load MPI module
+
+`module load mpi/openmpi-x86_64`
 
 **OpenSUSE Leap 15.1**
 
