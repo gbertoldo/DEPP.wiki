@@ -1,11 +1,4 @@
-# How DEPP is organized
-
-Before running examples, let's take an overview of the folder structure of DEPP:
-* **depp_input:** directory that contains the configuration files of DEPP;
-* **depp_output**: directory to output solution when DEPP runs;
-* **depp_src:** directory that contains the source code;
-* **interface:** directory for interfacing DEPP with the external program that calculates the objective function;
-* **.:** the root directory contains three bash scripts, _autoCheck.sh_,  _compile.sh_ and _run.sh_, to check the installation, compile the source code and run DEPP, respectively.
+Examples provided here come with the DEPP source code. They are available in _./examples/_ directory at the root of the DEPP folder structure.
 
 # Example 1
 
