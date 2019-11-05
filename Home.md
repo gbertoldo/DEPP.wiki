@@ -10,12 +10,12 @@ DEPP software performs non-linear optimization of fitness functions constrained 
 # When is DEPP useful?
 
 Here are some circumstances where the application of DEPP is useful:
-* Fitness function exhibits several local optimum and one is interested in the global optimum. Although one cannot ensure global optimum will be found, in general, heuristic approaches are less susceptible to be retained in local optimum;
+* Fitness function exhibits several local optimum and one is interested in the global one. Although one cannot ensure global optimum will be found, in general, heuristic approaches are less susceptible to be retained in local optimum;
 * Fitness function is poor precision calculated or is noisy;
 * Calculation of the fitness function is susceptible to failures;
 * No gradient information about the fitness function is available and numerical calculations of derivatives may lead to unacceptable errors;
-* Calculation of the fitness function is computationally expensive, so parallelization can reduce significantly the optimization time;
-* Fitness function is calculated through a “black-box” code, so that the fitness function calculator cannot be merged into optimizer.
+* Calculation of the fitness function is computationally expensive, so parallelization may reduce significantly the optimization time;
+* Fitness function is calculated through a “black-box” code so that the fitness function calculator cannot be merged into optimizer.
 
 
 ***
