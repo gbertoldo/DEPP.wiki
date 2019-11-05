@@ -59,7 +59,7 @@ _compile.sh_ is a shell script that compiles the source code and moves the execu
 
 Steps 5 to 7 are automated through the shell script _install.sh_. To use this script, just enter the following command in the root of DEPP folder:
 
-`bash ./install.sh` 
+`source ./install.sh` 
 
 ## Installation check
 
