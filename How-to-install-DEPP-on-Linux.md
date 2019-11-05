@@ -77,4 +77,4 @@ You may also check if code is correctly implemented by running _verification_tes
 
 `bash verification_test.sh`
 
-![test fig](function09.png "UGS Splash Image")
+![test fig](doc/fig/function09.png)
