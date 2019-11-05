@@ -10,21 +10,21 @@ Both variables <img src="https://user-images.githubusercontent.com/18385168/6020
 
 All files we need are in _./examples/Fortran2008/_ folder:
 
-* **Fortran2008.f90**: this is the code that calculates the fitness function. It contains a Fortran module to manage interfacing with DEPP. This file may be used as a template to implement other fitness functions;
+* **Fortran2008.f90**: this is the code that calculates the fitness function. It contains a Fortran module to manage DEPP interfacing. This file may be used as a template to implement other fitness functions;
 * **compile.sh**: this shell script generates the executable _fitness.x_ that will be used by DEPP to perform fitness function calculation;
 * **depp_parameters.txt**: this is the DEPP's configuration file;
 * **clear.sh**: this shell script restores the directory to its original state.
 
-The first step is to generate the executable _fitness.x_. In a command line terminal, change directory to _./examples/Fortran2008/_, and run the following command
+The first step is to generate the executable _fitness.x_. In a command-line terminal, change directory to _./examples/Fortran2008/_, and run the following command
 
 `bash compile.sh` 
 
 Now we must tell DEPP where to find the fitness calculator. Open the configuration file _depp_parameters.txt_, and find out the variables _fdir_ and _ffit_. They must be set as
 ```
-     $PWD &                   fdir  &  Name of working directory for fitness calculation
-fitness.x &                   ffit  &  Name of executable for fitness calculation
+     $PWD &                   fdir  &  Name of the working directory for fitness calculation
+fitness.x &                   ffit  &  Name of the executable for fitness calculation
 ```
-The value _$PWD_ instructs DEPP to search fitness calculator in the current directory and _ffit_ gives the name of the executable.
+The value _$PWD_ instructs DEPP to search the fitness calculator in the current directory and _ffit_ gives the name of the executable.
 
 This example applies a pure Differential Evolution optimization. This is translated as 
 ```
@@ -45,11 +45,11 @@ When all components of the constraint vectors are equal, the last two previous l
 
 The stopping condition is a composition of three models, which means that DEPP will stop if any of the models is satisfied: 
 
-- _max_generations_: stops if number of generations exceeds ng 
+- _max_generations_: stops if the number of generations exceeds ng 
 - _no_improvement_: stops if the best fitness is not improved within GNoAcc generations
 - _p_measure_: stops if p-measure of Feoktistov is satisfied within tolerance ptol
 
-Parameter are defined to
+Parameters are defined to
 ```
           200 &       ng  &  Maximum number of generations (Model: max_generations)
            40 &   GNoAcc  &  Max. num. of gen. before stopping if no improvement was found (Model: no_improvement)
@@ -57,11 +57,11 @@ dimensionless &      kpm  &  Kind of population convergence measure (Model: p_me
      0.0005d0 &     ptol  &  Tolerance for the population convergence measure (Model: p_measure)
 ```
 
-Now, it is time to run DEPP. Enter the following command to run DEPP using four threads:
+Now, it is time to run DEPP. Enter the following command to run DEPP in parallel using four threads:
 
 `mpirun -np 4 depp.x depp_parameters.txt`
 
-During optimization, results are saved in _depp_output_ folder. Here is the output printed on screen:
+During optimization, results are saved in _depp_output_ folder. Here is the output printed on the screen:
 ```
  ====================  SOLUTION  =====================
 
@@ -77,12 +77,12 @@ During optimization, results are saved in _depp_output_ folder. Here is the outp
 
                      43 : last generation
                     200 : maximum number of generations
-                      2 : number of generations without improving best fitness
-                     40 : maximum number of generations without improving best fitness
+                      2 : number of generations without improving the best fitness
+                     40 : maximum number of generations without improving the best fitness
  4.0623633810362694E-04 : population convergence measure
  5.0000000000000001E-04 : tolerance for population convergence measure
 ```
-Your data will probably be different, since DE is a stochastic method.
+Your data will probably be different since DE is a stochastic method.
 
 After running this example, we suggest you to clean the directory:
 
@@ -94,7 +94,7 @@ This example solves the same optimization problem as Example 1, except now we wi
 
 All files we need are in _./examples/C++/_ folder:
 
-* **main.cpp**: this is the code that calculates the fitness function. It contains a class to manage interfacing with DEPP. This file may also be used as a template to implement other fitness functions;
+* **main.cpp**: this is the code that calculates the fitness function. It contains a class to manage DEPP interfacing. This file may also be used as a template to implement other fitness functions;
 * **compile.sh**: this shell script generates the executable _fitness.x_ that will be used by DEPP to perform fitness function calculation;
 * **depp_parameters.txt**: this is the DEPP's configuration file;
 * **clear.sh**: this shell script restores the directory to its original state.
@@ -103,10 +103,12 @@ DE-RSM search strategy is set through the following line in the configuration fi
 ```
 DE-RSM &        search_strategy  &  Search strategy model
 ```
-The remaining parameters to configure DE-RSM search strategy are given in the section _PARAMETERS OF DE-RSM SEARCH STRATEGY_ of the configuration file.
+The remaining parameters to configure the DE-RSM search strategy are given in the section _PARAMETERS OF DE-RSM SEARCH STRATEGY_ of the configuration file.
 
-Now, lets compile the fitness fuction calculator, and run DEPP in parallell using 4 threads:
+Now, lets compile the fitness fuction calculator, and run DEPP in parallell using four threads:
+
 `bash compile.sh`
+
 `mpirun -np depp.x depp_parameters.txt`
 
 Results are saved in _depp_output_ folder. Here is the output printed on screen:
@@ -125,8 +127,8 @@ Results are saved in _depp_output_ folder. Here is the output printed on screen:
 
                       6 : last generation
                     200 : maximum number of generations
-                      4 : number of generations without improving best fitness
-                     40 : maximum number of generations without improving best fitness
+                      4 : number of generations without improving the best fitness
+                     40 : maximum number of generations without improving the best fitness
  3.9931505907250897E-14 : population convergence measure
  5.0000000000000001E-04 : tolerance for population convergence measure
 ```
