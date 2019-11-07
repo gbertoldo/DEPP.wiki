@@ -31,7 +31,7 @@ DEPP is not as efficient as [quasi-Newton methods](https://en.wikipedia.org/wiki
 # How DEPP works?
 
 DEPP was originally developed based on the paper ["Coupling Response Surface and Differential Evolution for Parameter Identification Problems"](https://doi.org/10.1111/mice.12124) of Loris Vincenzi and Marco Savoia. 
-The current version of DEPP, however,  implements a modified algorithm. [This documentation](https://github.com/gbertoldo/DEPP/files/3335317/depp.pdf) gives a theoretical support about how DEPP works, how the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
+The current version of DEPP, however,  implements a modified algorithm. [This document](https://github.com/gbertoldo/DEPP/files/3819721/10.21105.joss.01701.pdf) gives a theoretical support about how DEPP works, how the source code is organized and presents some examples. Additionally, users can access the [code documentation](https://gbertoldo.github.io/DEPP/) to explore implementation details.
 
 
 ***
