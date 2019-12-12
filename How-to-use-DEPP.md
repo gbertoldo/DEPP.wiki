@@ -233,7 +233,7 @@ Now, lets compile the fitness fuction calculator, and run DEPP in parallell usin
 
 `bash compile.sh`
 
-`mpirun -np depp.x depp_parameters.txt`
+`mpirun -np 4 depp.x depp_parameters.txt`
 
 Results are saved in _depp_output_ folder. Here is the output printed on screen:
 ```
